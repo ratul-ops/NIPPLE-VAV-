@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Torch Bulb + Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Bulb -->
+  <div id="bulb"></div>
+  
+  <!-- Switch Button -->
+ 
+  <!-- Login Box -->
+  <div id="loginBox" class="hidden">
+    <h3>WELCOME BACK 2.0</h3>
+    <input type="text" id="username" placeholder="Username"><br>
+    <input type="password" id="password" placeholder="Enter Password"><br>
+    <button onclick="checkLogin()">Login</button>
+    <p><a href="#">Forgot Password?</a></p>
+    <p id="message"></p>
+  </div>
+  <button id="switchBtn" onclick="toggleBulb()">Torch Off</button>
+  <script src="script.js"></script>
+</body>
+</html>
