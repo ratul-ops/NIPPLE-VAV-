@@ -1,106 +1,126 @@
+/* Common Styles */
 body {
-  text-align: center;
   font-family: sans-serif;
-  margin: 20px;
-  background: #111;
-  color: white;
-  transition: background 0.5s;
-}
-
-/* Bulb */
-#bulb {
-  width: 100px;
-  height: 100px;
-  margin: 20px auto;
-  background: gray;
-  border-radius: 50%;
-  box-shadow: 0 0 10px rgba(0,0,0,0.5);
-  transition: background 0.5s, box-shadow 0.5s;
-}
-#bulb.on {
-  background: yellow;
-  box-shadow: 0 0 150px 60px rgba(255,255,0,0.6);
-}
-
-/* Switch Button */
-button {
-  padding: 12px 20px;
-  font-size: 16px;
-  cursor: pointer;
-  margin-top: 10px;
-  width: 80%;
-  max-width: 250px;
-}
-
-/* Login Box */
-#loginBox {
-  background: #000;
-  border-radius: 10px;
-  padding: 15px;
-  width: 90%;
-  max-width: 300px;
-  margin: 30px auto;
-  box-shadow: 0 0 30px rgba(255,255,0,0.7);
-  transition: opacity 0.5s;
-  border: 4px solid transparent;
-  position: relative;
-}
-#loginBox.hidden {
-  display: none;
-}
-#loginBox input {
-  width: 95%;
+  margin: 0;
   padding: 10px;
-  margin: 8px 0;
-  font-size: 14px;
+  background: #f9f9f9;
 }
-#loginBox button {
-  background: yellow;
+
+.hidden { display: none; }
+
+h1 {
+  text-align: center;
+  margin: 20px 0;
+  color: #333;
+}
+
+/* Top Buttons */
+.topButtons {
+  display: flex;
+  justify-content: center;   /* মাঝখানে আনবে */
+  gap: 20px;                 /* বাটনের মাঝে ফাঁকা */
+  margin: 20px 0;
+}
+
+.topButtons button {
+  background: orange;
   border: none;
-  padding: 10px;
-  width: 100%;
-  font-weight: bold;
-}
-#loginBox a {
-  color: white;
-  text-decoration: none;
-  font-size: 13px;
-}
-#message {
-  margin-top: 10px;
-  font-weight: bold;
-  font-size: 14px;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 16px;
 }
 
-/* RGB Border Inside Effect */
-#loginBox::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
+/* Normal Quiz */
+#normalQuiz {
+  background: #7cafcc;
+  padding: 20px;
   border-radius: 10px;
-  padding: 4px;
-  background: linear-gradient(
-    270deg,
-    red,
-    orange,
-    yellow,
-    lime,
-    cyan,
-    blue,
-    magenta,
-    red
-  );
-  background-size: 400% 400%;
-  animation: rgbBorder 6s linear infinite;
-  -webkit-mask: 
-    linear-gradient(#000 0 0) content-box, 
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+  margin-top: 20px;
 }
 
-@keyframes rgbBorder {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+.option {
+  background: #ffffff;
+  color: #050101;
+  margin: 8px;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.option.correct { background: green; color: #fff; }
+.option.wrong { background: red; color: #fff; }
+
+/* Love Quiz */
+#loveQuiz {
+  background: linear-gradient(to right, #ff758c, #ff7eb3);
+  color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+.loveOption {
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 10px 20px;
+  margin: 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.loveOption:hover {
+  background: #ffeb3b;
+  color: #000;
+}
+
+#lQuestion {
+  text-align: center;      /* লেখাকে মাঝখানে আনা */
+  font-size: 40px;         /* লেখাকে বড় করা */
+  font-weight: bold;       /* লেখাকে মোটা করা */
+  margin: 30px 0;
+}
+
+#lOptions {
+  text-align: center;      /* ছবিকে মাঝখানে আনা */
+}
+
+#lOptions img {
+  display: block;
+  margin: 20px auto;       
+  max-width: 100%;   /* মোবাইল স্ক্রিন অনুযায়ী ফিট হবে */
+  height: auto;      /* অনুপাত ঠিক থাকবে */
+}
+
+/* Footer */
+h3 {
+  text-align: center;
+  color: blue;
+  margin-top: 10px;
+}
+
+/* ✅ Responsive Design */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 22px;
+  }
+
+  #lQuestion {
+    font-size: 24px;   /* মোবাইলে ছোট হবে */
+  }
+
+  .topButtons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .topButtons button {
+    width: 90%;
+    font-size: 18px;
+  }
+
+  .option {
+    font-size: 16px;
+    padding: 12px;
+  }
 }
